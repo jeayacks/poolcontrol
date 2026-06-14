@@ -151,8 +151,8 @@ namespace Pool.Control.Store
 
                             if (addExtraRunningTime)
                             {
-                                startTime.AddMinutes(-cycle.ExtraRunningTimeAtBegingInMinutes);
-                                endTime.AddMinutes(cycle.ExtraRunningTimeAtEndInMinutes);   
+                                startTime = startTime.AddMinutes(-cycle.ExtraRunningTimeAtBegingInMinutes);
+                                endTime = endTime.AddMinutes(cycle.ExtraRunningTimeAtEndInMinutes);   
                             }
 
                             if (endTime > currentTime)

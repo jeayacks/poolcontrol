@@ -202,6 +202,38 @@ namespace Pool.Control.Tests
             }
         }
 
+        [TestMethod]
+        public void PumpCyclesWithExtraTimes()
+        {
+            using (var systemTime = new SystemTimeMock())
+            {
+                var time = DateTime.Now.Date;
+                systemTime.Set(time);
+
+                var context = Context.Create();
+
+                // 21° = 4h
+                // 2cycles = 2h/cycle
+                //     8h----10h       
+                context.WaterTemperature = 21;
+                context.SystemState.PumpingDurationPerDayInHours.UpdateValue(4);
+                context.SystemState.AddExtraPumpingDuration.UpdateValue(true);
+                context.PoolControlPump.Process();
+
+                systemTime.Set(time.AddHours(7));
+                context.PoolControlPump.Process();
+                Assert.IsTrue(context.SystemState.Pump.Value);
+
+                systemTime.Set(time.AddHours(12));
+                context.PoolControlPump.Process();
+                Assert.IsTrue(context.SystemState.Pump.Value);
+
+                systemTime.Set(time.AddHours(12).AddSeconds(1));
+                context.PoolControlPump.Process();
+                Assert.IsFalse(context.SystemState.Pump.Value);
+
+            }
+        }
 
         [TestMethod]
         public void PumpWinterCycles()
@@ -415,6 +447,9 @@ namespace Pool.Control.Tests
                     PumpCycleType = PumpCycleType.StartAt,
                     ChlorineInhibition = true,
                     PhRegulationInhibition = false,
+                    ExtraRunningTimeAtBegingInMinutes = 60,
+                    ExtraRunningTimeAtEndInMinutes = 120,
+
                 });
 
                 settings.SummerPumpingCycles[0].PumpingCycles.Add(new PumpCycleSetting()
