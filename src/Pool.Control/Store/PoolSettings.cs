@@ -8,6 +8,7 @@ namespace Pool.Control.Store
 {
     using System;
     using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
     using System.Linq;
 
     /// <summary>
@@ -87,11 +88,18 @@ namespace Pool.Control.Store
             return result;
         }
 
-        public IEnumerable<PumpCycle> GetNextPumpCycles(DateTime currentTime, double temperature, TimeSpan pumpingDurationPerDay, int numberOfDays)
+        public IEnumerable<PumpCycle> GetNextPumpCycles(
+            DateTime currentTime,
+            double temperature,
+            TimeSpan pumpingDurationPerDay,
+            bool addExtraRunningTime,
+            int numberOfDays)
         {
-            return this.WorkingMode == PoolWorkingMode.Summer
-                ? GetNextPumpCycles(this.SummerPumpingCycles, currentTime, temperature, pumpingDurationPerDay, numberOfDays)
-                : GetNextPumpCycles(this.WinterPumpingCycles, currentTime, temperature, pumpingDurationPerDay, numberOfDays);
+            var cycles = this.WorkingMode == PoolWorkingMode.Summer
+                ? this.SummerPumpingCycles
+                : this.WinterPumpingCycles;
+
+            return GetNextPumpCycles(cycles, currentTime, temperature, pumpingDurationPerDay, addExtraRunningTime, numberOfDays);
         }
 
         private static IEnumerable<PumpCycle> GetNextPumpCycles(
@@ -99,6 +107,7 @@ namespace Pool.Control.Store
             DateTime currentTime,
             double temperature,
             TimeSpan durationPerDay,
+            bool addExtraRunningTime,
             int numberOfDays)
         {
             if (settings.Count != 0)
@@ -139,6 +148,12 @@ namespace Pool.Control.Store
                             DateTime endTime = cycle.PumpCycleType == PumpCycleType.StartAt
                                 ? time.Add(cycle.DecisionTime + duration)
                                 : time.Add(cycle.DecisionTime);
+
+                            if (addExtraRunningTime)
+                            {
+                                startTime.AddMinutes(-cycle.ExtraRunningTimeAtBegingInMinutes);
+                                endTime.AddMinutes(cycle.ExtraRunningTimeAtEndInMinutes);   
+                            }
 
                             if (endTime > currentTime)
                             {

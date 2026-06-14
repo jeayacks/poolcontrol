@@ -297,9 +297,10 @@ namespace Pool.Control
         {
             var temperature = this.systemState.PoolTemperatureDecision.Value;
             var durationPerDay = TimeSpan.FromHours(this.systemState.PumpingDurationPerDayInHours.Value);
+            var addExtraRunningTime = systemState.AddExtraPumpingDuration.Value;
 
             this.nextCycles = this.poolSettings
-                .GetNextPumpCycles(SystemTime.Now, temperature, durationPerDay, 3)
+                .GetNextPumpCycles(SystemTime.Now, temperature, durationPerDay, addExtraRunningTime, 3)
                 .ToList();
         }
 

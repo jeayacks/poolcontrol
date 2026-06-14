@@ -76,6 +76,9 @@ namespace Pool.Controllers
 
                 case "PumpForceOn":
                     return new SwitchState() { Active = systemState.PumpForceOn.Value };
+
+                case "AddExtraPumpingDuration":
+                    return new SwitchState() { Active = systemState.AddExtraPumpingDuration.Value };
             }
 
             return this.BadRequest("Switch not found");
@@ -118,6 +121,10 @@ namespace Pool.Controllers
                         systemState.PumpForceOn.UpdateValue(state.Active);
                         systemState.PumpForceOff.UpdateValue(false);
                     }
+                    return this.Ok();
+
+                case "AddExtraPumpingDuration":
+                    systemState.AddExtraPumpingDuration.UpdateValue(state.Active);
                     return this.Ok();
 
                 case "WateringManualOn":

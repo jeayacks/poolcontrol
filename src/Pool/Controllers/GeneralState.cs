@@ -82,6 +82,11 @@ namespace Pool.Controllers
         public bool PumpForceOff { get; set; }
 
         /// <summary>
+        /// Add extra pumping duration
+        /// </summary>
+        public bool AddExtraPumpingDuration { get; set; }
+
+        /// <summary>
         /// Chlorine inhibition.
         /// </summary>
         public bool ChlorineInhibition { get; set; }
@@ -144,6 +149,7 @@ namespace Pool.Controllers
                 Pump = outputs.Single(o => o.Output == PinName.Pump).State,
                 PumpForceOff = systemState.PumpForceOff.Value,
                 PumpForceOn = systemState.PumpForceOn.Value,
+                AddExtraPumpingDuration = systemState.AddExtraPumpingDuration.Value,
                 ChlorineInhibition = outputs.Single(o => o.Output == PinName.ChlorineInhibition).State,
                 PhRegulationInhibition = outputs.Single(o => o.Output == PinName.PhRegulationInhibition).State,
                 SwimmingPoolLigth = outputs.Single(o => o.Output == PinName.SwimmingPoolLigth).State,

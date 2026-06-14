@@ -27,6 +27,7 @@ namespace Pool.Control
             this.Pump = new SampleValue<bool>(time, false);
             this.PumpForceOff = new SampleValue<bool>(time, false);
             this.PumpForceOn = new SampleValue<bool>(time, false);
+            this.AddExtraPumpingDuration = new SampleValue<bool>(time, false);  
             this.WateringScheduleEnabled = new SampleValue<bool>(time, false);
             this.WateringManualOn = new SampleValue<bool>(time, false);
             this.WateringScheduleDuration = new SampleValue<int>(time, 15);
@@ -82,6 +83,11 @@ namespace Pool.Control
         /// The pump state
         /// </summary>
         public SampleValue<bool> PumpForceOn { get; set; }
+
+        /// <summary>
+        /// The pump state
+        /// </summary>
+        public SampleValue<bool> AddExtraPumpingDuration { get; set; }
 
         /// <summary>
         /// Watering manual on

@@ -1,6 +1,9 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 using Newtonsoft.Json;
+
 using Pool.Control.Store;
+
 using System;
 using System.Linq;
 
@@ -98,7 +101,7 @@ namespace Pool.Control.Tests
             // ======== SUMMER MODE ============
             settings.WorkingMode = PoolWorkingMode.Summer;
             var time = DateTime.Now.Date;
-            var result = settings.GetNextPumpCycles(time, 25d, TimeSpan.FromHours(3), 3).ToList();
+            var result = settings.GetNextPumpCycles(time, 25d, TimeSpan.FromHours(3), false, 3).ToList();
             Assert.AreEqual(9, result.Count);
             Assert.AreEqual(time.AddHours(7), result[0].StartTime);
             Assert.AreEqual(time.AddHours(8), result[0].EndTime);
@@ -116,32 +119,32 @@ namespace Pool.Control.Tests
             Assert.IsFalse(result[2].PhRegulationInhibition);
 
             // Query during 1st cycle
-            result = settings.GetNextPumpCycles(time.AddHours(7), 25d, TimeSpan.FromHours(3), 3).ToList();
+            result = settings.GetNextPumpCycles(time.AddHours(7), 25d, TimeSpan.FromHours(3), false, 3).ToList();
             Assert.AreEqual(9, result.Count);
             Assert.AreEqual(time.AddHours(7), result[0].StartTime);
             Assert.AreEqual(time.AddHours(8), result[0].EndTime);
 
             // Query between 1st and 2nd cycle
-            result = settings.GetNextPumpCycles(time.AddHours(12), 25d, TimeSpan.FromHours(3), 3).ToList();
+            result = settings.GetNextPumpCycles(time.AddHours(12), 25d, TimeSpan.FromHours(3), false, 3).ToList();
             Assert.AreEqual(8, result.Count);
             Assert.AreEqual(time.AddHours(13), result[0].StartTime);
             Assert.AreEqual(time.AddHours(14), result[0].EndTime);
 
             // Query between 2nd and 3rd cycle
-            result = settings.GetNextPumpCycles(time.AddHours(15), 25d, TimeSpan.FromHours(3), 3).ToList();
+            result = settings.GetNextPumpCycles(time.AddHours(15), 25d, TimeSpan.FromHours(3), false, 3).ToList();
             Assert.AreEqual(7, result.Count);
             Assert.AreEqual(time.AddHours(22), result[0].StartTime);
             Assert.AreEqual(time.AddHours(23), result[0].EndTime);
 
             // Query after 3rd cycle
-            result = settings.GetNextPumpCycles(time.AddHours(23.5), 25d, TimeSpan.FromHours(3), 3).ToList();
+            result = settings.GetNextPumpCycles(time.AddHours(23.5), 25d, TimeSpan.FromHours(3), false, 3).ToList();
             Assert.AreEqual(6, result.Count);
             Assert.AreEqual(time.AddDays(1).AddHours(7), result[0].StartTime);
             Assert.AreEqual(time.AddDays(1).AddHours(8), result[0].EndTime);
 
             // ======== WINTER MODE ============
             settings.WorkingMode = PoolWorkingMode.Winter;
-            result = settings.GetNextPumpCycles(time, 25d, TimeSpan.FromHours(1), 3).ToList();
+            result = settings.GetNextPumpCycles(time, 25d, TimeSpan.FromHours(1), false, 3).ToList();
             Assert.AreEqual(3, result.Count);
             Assert.AreEqual(time.AddHours(4), result[0].StartTime);
             Assert.AreEqual(time.AddHours(5), result[0].EndTime);
@@ -183,13 +186,13 @@ namespace Pool.Control.Tests
             var time = DateTime.Now.Date;
 
             // First group
-            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 10, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 15, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 17, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(2, settings.GetNextPumpCycles(time, 20, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(2, settings.GetNextPumpCycles(time, 24, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(4, settings.GetNextPumpCycles(time, 25, TimeSpan.FromHours(3), 1).Count());
-            Assert.AreEqual(4, settings.GetNextPumpCycles(time, 30, TimeSpan.FromHours(3), 1).Count());
+            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 10, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 15, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(1, settings.GetNextPumpCycles(time, 17, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(2, settings.GetNextPumpCycles(time, 20, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(2, settings.GetNextPumpCycles(time, 24, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(4, settings.GetNextPumpCycles(time, 25, TimeSpan.FromHours(3), false, 1).Count());
+            Assert.AreEqual(4, settings.GetNextPumpCycles(time, 30, TimeSpan.FromHours(3), false, 1).Count());
         }
 
         [TestMethod]
@@ -224,7 +227,7 @@ namespace Pool.Control.Tests
             settings.WorkingMode = PoolWorkingMode.Summer;
             var time = DateTime.Now.Date;
 
-            var result = settings.GetNextPumpCycles(time.AddHours(1), 25d, TimeSpan.FromHours(4), 3).ToList();
+            var result = settings.GetNextPumpCycles(time.AddHours(1), 25d, TimeSpan.FromHours(4), false, 3).ToList();
             Assert.AreEqual(9, result.Count);
 
             Assert.AreEqual(time.AddHours(1), result[0].StartTime);

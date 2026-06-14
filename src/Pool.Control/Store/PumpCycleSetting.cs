@@ -30,6 +30,16 @@ namespace Pool.Control.Store
         public PumpCycleType PumpCycleType { get; set; }
 
         /// <summary>
+        /// Gets or sets the amount of time to run the pump in seconds
+        /// </summary>
+        public double ExtraRunningTimeAtBegingInMinutes { get; set; }
+
+        /// <summary>
+        /// Gets or sets the amount of time to run the pump in seconds
+        /// </summary>
+        public double ExtraRunningTimeAtEndInMinutes { get; set; }
+
+        /// <summary>
         /// True to stop chlorine
         /// </summary>
         public bool ChlorineInhibition { get; set; }
