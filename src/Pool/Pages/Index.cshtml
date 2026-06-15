@@ -61,6 +61,16 @@
                             }
                         </td>
                     </tr>
+                    <tr>
+                        <td>@Localizer["AddExtraPumpingDuration"]</td>
+                        <td>
+                            @if (Model.GeneralState.AddExtraPumpingDuration)
+                            {
+                                <i class="fas fa-power-off text-danger"></i>
+                                <i> @Localizer["On"]</i>
+                            }
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
